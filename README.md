@@ -197,7 +197,7 @@ Required safeguards for a reviewed deployment include isolation and egress contr
 
 ## Author
 
-**Mahdi KAJJAR** · Cybersecurity engineering, EMSI Casablanca
+**Mahdi KAJJAR** · Cybersecurity engineering
 
 Skills demonstrated: cloud security architecture, distributed systems, ML-assisted detection, defensive deception, threat intelligence, security observability and resilient service design.
 
