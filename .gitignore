@@ -1,0 +1,19 @@
+# Do not commit original credentials or unsanitized live exports
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.pcap
+*.pcapng
+*.rdb
+*.log
+*.vmdk
+*.vmem
+*.ova
+*.ovf
+__pycache__/
+private/
+secrets/
+raw-exports/

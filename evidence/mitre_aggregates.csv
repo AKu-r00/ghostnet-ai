@@ -1,0 +1,10 @@
+technique_id,reported_occurrences,tactic_group
+T1033,8,Discovery
+T1083,6,Discovery
+T1003.008,4,Credential Access
+T1049,2,Discovery
+T1105,2,Command and Control
+T1082,1,Discovery
+T1057,1,Discovery
+T1053.003,1,Persistence
+T1552.003,1,Credential Access

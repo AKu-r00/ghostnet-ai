@@ -1,0 +1,17 @@
+digraph G {
+graph [bgcolor="white",fontname="DejaVu Sans",pad=0.25,nodesep=0.35,ranksep=0.55,labelloc=t,fontsize=23,fontcolor="#16324F"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,fontcolor="#17334C",fillcolor="#EAF1F7",color="#A4B8C9",margin="0.17,0.11"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#657F94",fontcolor="#426075",arrowsize=0.8,penwidth=1.5];
+label="Adaptive defense | deterministic authority and feedback";
+
+rankdir=TB;
+sensor [label="Sensors\nAuth • Zeek • honeytokens\nIsolation Forest"];
+redis [label="Redis Pub/Sub\nStructured events",fillcolor="#DCEBF8"];
+risk [label="Risk Engine\nWeighted, bounded score\nGlobal + per-source",fillcolor="#DCEEE7",color="#25876C",penwidth=2];
+policy [label="Decision agents\nCost / benefit / entropy\nAdaptive deception"];
+action [label="Controlled local defense\nDecoy plane only",fillcolor="#DCEEE7"];
+feedback [label="Cowrie / CTI\nNormalized observations",fillcolor="#F5E7DF"];
+sensor -> redis -> risk -> policy -> action -> feedback;
+feedback -> redis [color="#AD795E",constraint=false,label="Feedback"];
+
+}

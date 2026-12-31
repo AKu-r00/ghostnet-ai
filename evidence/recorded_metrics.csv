@@ -1,0 +1,14 @@
+metric,value,unit,evidence_status
+Azure VMs,4,VMs,documented architecture
+Agents and components,19,components,reported inventory
+Grafana panels,17,panels,reported dashboard v3
+SOC API validations,9,HTTP 200 validations,reported
+CTI profiles,36,profiles,reported aggregate
+Geolocated IPs,35,IP addresses,reported aggregate
+Countries,13,countries,reported aggregate
+ATT&CK techniques,9,techniques,reported mapping
+ATT&CK tactics,4,tactics,reported mapping
+ATT&CK occurrences,26,occurrences,reported mapping
+Mutation decisions,205,decisions,reported decision history
+Elasticsearch backfill,296,documents,reported backfill
+Historical window,6,days,reported window

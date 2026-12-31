@@ -1,0 +1,17 @@
+digraph G {
+graph [bgcolor="white",fontname="DejaVu Sans",pad=0.25,nodesep=0.35,ranksep=0.55,labelloc=t,fontsize=23,fontcolor="#16324F"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,fontcolor="#17334C",fillcolor="#EAF1F7",color="#A4B8C9",margin="0.17,0.11"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#657F94",fontcolor="#426075",arrowsize=0.8,penwidth=1.5];
+label="SOC observability | current state and historical analysis";
+
+rankdir=TB;
+agents [label="Distributed agents\nEvents / state"];
+redis [label="Redis on VM1\nEvent bus + current state",fillcolor="#DCEBF8"];
+api [label="FastAPI\nCurrent aggregates"];
+infinity [label="Grafana Infinity"];
+shipper [label="Custom ES shipper\n+ historical backfill"];
+es [label="Elasticsearch\nHistorical index",fillcolor="#DCEBF8"];
+grafana [label="Grafana SOC\n17 documented panels",fillcolor="#DCEEE7",color="#25876C",penwidth=2];
+{rank=same;api;shipper;} {rank=same;infinity;es;} agents -> redis; redis -> api -> infinity -> grafana; redis -> shipper -> es -> grafana;
+
+}

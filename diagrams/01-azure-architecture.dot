@@ -1,0 +1,25 @@
+digraph G {
+graph [bgcolor="white",fontname="DejaVu Sans",pad=0.25,nodesep=0.35,ranksep=0.55,labelloc=t,fontsize=23,fontcolor="#16324F"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,fontcolor="#17334C",fillcolor="#EAF1F7",color="#A4B8C9",margin="0.17,0.11"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#657F94",fontcolor="#426075",arrowsize=0.8,penwidth=1.5];
+label="GhostNet AI | four-VM adaptive defense architecture";
+
+rankdir=TB;
+brain [label="VM1  BRAIN\nRisk Engine • Redis bus\nML / CTI / MFA policy\nFastAPI + Elasticsearch + Grafana",fillcolor="#DCEBF8",color="#3C749E",penwidth=2];
+defense [label="VM2  DEFENSE\nMutation Controller\nAdaptive Deception\nHealth Reporter",fillcolor="#DCEEE7",color="#25876C"];
+target [label="VM3  TARGET\nProtected lab services + honeytokens\nLocal mutation / defensive enforcement",fillcolor="#EAF1F7"];
+honey [label="VM4  HONEYPOT\nIsolated Cowrie simulation\nHoneypot Agent + CTI telemetry\nLLM-assisted concept",fillcolor="#F5E7DF",color="#AD795E"];
+management [label="Azure VNet / NSGs\nStable restricted management plane",fillcolor="#F0F3F5"];
+brain -> defense [dir=both,label="Events / decisions"];
+brain -> target [dir=both,label="Signals / policy"];
+brain -> honey [label="Deception strategy"];
+honey -> brain [label="Normalized CTI"];
+defense -> target [label="Controlled decoy actions"];
+target -> honey [style=dashed,label="Isolated deceptive flow"];
+management -> brain [style=dotted,arrowhead=none];
+management -> defense [style=dotted,arrowhead=none];
+management -> target [style=dotted,arrowhead=none];
+management -> honey [style=dotted,arrowhead=none];
+{rank=same;defense;target;honey;}
+
+}
